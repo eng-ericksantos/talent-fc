@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { signal } from '@angular/core';
+import { signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -40,6 +40,7 @@ export class TeamsPage implements OnInit {
   readonly teams = signal<Team[]>([]);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly failedImages = signal<Set<string>>(new Set());
 
   constructor(
     private http: HttpClient,
@@ -72,5 +73,15 @@ export class TeamsPage implements OnInit {
           this.loading.set(false);
         },
       });
+  }
+
+  onImageError(teamId: string): void {
+    const failed = new Set(this.failedImages());
+    failed.add(teamId);
+    this.failedImages.set(failed);
+  }
+
+  hasImageFailed(teamId: string): boolean {
+    return this.failedImages().has(teamId);
   }
 }

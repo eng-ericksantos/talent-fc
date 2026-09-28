@@ -38,7 +38,7 @@
     "HOME": "Início",
     "SEARCH": "Busca",
     "FAVORITES": "Favoritos",
-    "TEAMS": "Equipas",
+    "TEAMS": "Times",
     "ADMIN": "Admin"
   },
   "HEADER": {
@@ -158,7 +158,7 @@
     "NAO_ENCONTRADO": "Jogador não encontrado"
   },
   "TEAMS": {
-    "TITLE": "Equipas de Inspiração",
+    "TITLE": "Times de Inspiração",
     "SUBTITLE": "Clássicos em Crise - Histórias de Reconstrução",
     "LOADING": "Carregando equipas...",
     "RETRY": "Tentar Novamente",

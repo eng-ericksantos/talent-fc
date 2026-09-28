@@ -33,6 +33,7 @@ export class TeamDetailComponent implements OnInit {
   readonly team = signal<Team | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly imageError = signal(false);
 
   constructor(
     private route: ActivatedRoute,
@@ -53,6 +54,7 @@ export class TeamDetailComponent implements OnInit {
   private loadTeamDetails(id: string): void {
     this.loading.set(true);
     this.error.set(null);
+    this.imageError.set(false);
 
     this.http.get<Team>(`${environment.apiUrl}/teams/${id}`).subscribe({
       next: (response) => {
@@ -70,6 +72,10 @@ export class TeamDetailComponent implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  onImageError(): void {
+    this.imageError.set(true);
   }
 
   goBack(): void {

@@ -16,7 +16,14 @@ export interface LogoProxy {
 
 // Cadeia de CDNs para logos de equipas (fallback se um falhar)
 const LOGO_CDN_URLS: ((teamId: string) => string)[] = [
+  // Primeira tentativa: 240px
   (teamId) => `https://cdn.sofifa.net/teams/${teamId}/240.png`,
+  // Fallback: 200px
+  (teamId) => `https://cdn.sofifa.net/teams/${teamId}/200.png`,
+  // Fallback: 140px
+  (teamId) => `https://cdn.sofifa.net/teams/${teamId}/140.png`,
+  // Último fallback: 64px
+  (teamId) => `https://cdn.sofifa.net/teams/${teamId}/64.png`,
 ];
 
 const USER_AGENT_DISFARCADO =
@@ -56,27 +63,43 @@ export class TeamsService {
       throw new BadRequestException('teamId inválido.');
     }
 
+    const headers = {
+      'User-Agent': USER_AGENT_DISFARCADO,
+      'Accept': 'image/webp,image/apng,image/*,*/*;q=0.8',
+      'Accept-Encoding': 'gzip, deflate, br',
+      'Accept-Language': 'pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7',
+      'Cache-Control': 'no-cache',
+      'Pragma': 'no-cache',
+      'Referer': 'https://sofifa.com/',
+      'Origin': 'https://sofifa.com',
+      'Sec-Fetch-Dest': 'image',
+      'Sec-Fetch-Mode': 'no-cors',
+      'Sec-Fetch-Site': 'same-site',
+    };
+
     for (const construirUrl of LOGO_CDN_URLS) {
       try {
-        const response = await fetch(construirUrl(teamId), {
-          headers: {
-            'User-Agent': USER_AGENT_DISFARCADO,
-            Accept: 'image/webp,image/apng,image/*,*/*;q=0.8',
-            Referer: 'https://localhost:3000/',
-          },
+        const url = construirUrl(teamId);
+        const response = await fetch(url, {
+          headers,
         });
 
         if (response.ok && response.status === 200) {
           const buffer = Buffer.from(await response.arrayBuffer());
           const contentType = response.headers.get('content-type') ?? 'image/png';
-          return { buffer, contentType };
+          
+          // Valida se recebeu dados válidos
+          if (buffer.length > 0) {
+            return { buffer, contentType };
+          }
         }
       } catch (error) {
         // Continua para próximo CDN em caso de erro
+        console.warn(`Falha ao carregar logo do time ${teamId}`, error);
         continue;
       }
     }
 
-    throw new NotFoundException('Logo não encontrada em nenhum CDN da cadeia de fallback.');
+    throw new NotFoundException(`Logo da equipa ${teamId} não encontrada em nenhum CDN da cadeia de fallback.`);
   }
 }
