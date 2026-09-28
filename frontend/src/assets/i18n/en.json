@@ -34,9 +34,11 @@
     "BUSCA": "Search",
     "FAVORITOS": "Favorites",
     "MERCADO": "Market",
+    "TIMES": "Teams",
     "HOME": "Home",
     "SEARCH": "Search",
     "FAVORITES": "Favorites",
+    "TEAMS": "Teams",
     "ADMIN": "Admin"
   },
   "HEADER": {
@@ -154,5 +156,16 @@
     "FAVORITAR": "Favorite",
     "FAVORITADO": "Favorited",
     "NAO_ENCONTRADO": "Player not found"
+  },
+  "TEAMS": {
+    "TITLE": "Inspiration Teams",
+    "SUBTITLE": "Classics in Crisis - Rebuild Stories",
+    "LOADING": "Loading teams...",
+    "RETRY": "Try Again",
+    "IDOL": "Historical Icon",
+    "TITLES": "Major Titles",
+    "REBUILD_GUIDE": "Rebuild Guide",
+    "TRANSFER_TARGETS": "Transfer Suggestions",
+    "BACK": "Back"
   }
 }

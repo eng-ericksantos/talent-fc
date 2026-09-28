@@ -15,6 +15,7 @@ import {
   homeOutline,
   searchOutline,
   trendingUpOutline,
+  peopleOutline,
 } from 'ionicons/icons';
 
 export type AppLanguage = 'pt' | 'en' | 'es';
@@ -46,7 +47,7 @@ export class TabsPage {
   ];
 
   constructor() {
-    addIcons({ homeOutline, searchOutline, heartOutline, trendingUpOutline });
+    addIcons({ homeOutline, searchOutline, heartOutline, trendingUpOutline, peopleOutline });
 
     // Reactive language switching via Signals — no interceptor, no global side effects
     effect(() => {

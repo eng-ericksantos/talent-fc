@@ -4,6 +4,7 @@ import { ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/
 import type { FastifyReply } from 'fastify';
 import { CategoriaJogador } from './player.schema';
 import { PlayersService } from './players.service';
+import { CorsProxyInterceptor } from '../common/interceptors/cors-proxy.interceptor';
 
 @ApiTags('Players')
 @Controller('players')
@@ -11,6 +12,7 @@ export class PlayersController {
   constructor(private readonly playersService: PlayersService) {}
 
   @Get('proxy-image')
+  @UseInterceptors(CorsProxyInterceptor)
   @ApiOperation({
     summary: 'Proxy de imagens do CDN oficial da EA',
     description:
@@ -22,11 +24,7 @@ export class PlayersController {
   @ApiResponse({ status: 404, description: 'Imagem não encontrada no CDN.' })
   async proxyImagem(@Query('eaId') eaId: string, @Res() res: FastifyReply): Promise<void> {
     const { buffer, contentType } = await this.playersService.buscarImagemProxy(eaId);
-    res
-      .header('Content-Type', contentType)
-      .header('Cache-Control', 'public, max-age=86400')
-      .code(200)
-      .send(buffer);
+    res.type(contentType).header('Cache-Control', 'public, max-age=86400').send(buffer);
   }
 
   @Get()

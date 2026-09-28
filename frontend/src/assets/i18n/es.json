@@ -34,9 +34,11 @@
     "BUSCA": "Buscar",
     "FAVORITOS": "Favoritos",
     "MERCADO": "Mercado",
+    "TIMES": "Equipos",
     "HOME": "Inicio",
     "SEARCH": "Buscar",
     "FAVORITES": "Favoritos",
+    "TEAMS": "Equipos",
     "ADMIN": "Admin"
   },
   "HEADER": {
@@ -154,5 +156,16 @@
     "FAVORITAR": "Favoritar",
     "FAVORITADO": "Favoritado",
     "NAO_ENCONTRADO": "Jugador no encontrado"
+  },
+  "TEAMS": {
+    "TITLE": "Equipos de Inspiracion",
+    "SUBTITLE": "Clasicos en Crisis - Historias de Reconstruccion",
+    "LOADING": "Cargando equipos...",
+    "RETRY": "Intentar Nuevamente",
+    "IDOL": "Icono Historico",
+    "TITLES": "Titulos Principales",
+    "REBUILD_GUIDE": "Guia de Reconstruccion",
+    "TRANSFER_TARGETS": "Sugerencias de Contratacion",
+    "BACK": "Volver"
   }
 }

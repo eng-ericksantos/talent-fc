@@ -6,6 +6,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { PlayersModule } from './players/players.module';
 import { FavoritesModule } from './favorites/favorites.module';
+import { TeamsModule } from './teams/teams.module';
 
 @Module({
   imports: [
@@ -33,6 +34,7 @@ import { FavoritesModule } from './favorites/favorites.module';
     PlayersModule,
     AdminModule,
     FavoritesModule,
+    TeamsModule,
   ],
   providers: [
     {
