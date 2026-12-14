@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, effect } from '@angular/core';
+import { Injectable, computed, inject, effect, signal } from '@angular/core';
 import { Auth, authState, signOut } from '@angular/fire/auth';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -34,6 +34,10 @@ export class AuthService {
   // UID do usuário autenticado
   readonly userId = computed(() => this.currentUser()?.uid ?? null);
 
+  // Custom claim 'premium' definida pelo backend após compra aprovada no Mercado Pago
+  private readonly _isPremium = signal(false);
+  readonly isPremium = this._isPremium.asReadonly();
+
   constructor() {
     // Observar mudanças de idioma e atualizar Firebase Auth
     effect(() => {
@@ -41,8 +45,33 @@ export class AuthService {
       this.setFirebaseLanguage(idiomaAtivo as AppLanguage);
     });
 
+    // Sincroniza a claim premium sempre que o usuário autenticado mudar
+    effect(() => {
+      const usuario = this.currentUser();
+      if (!usuario) {
+        this._isPremium.set(false);
+        return;
+      }
+      usuario.getIdTokenResult().then((resultado) => {
+        this._isPremium.set(resultado.claims['premium'] === true);
+      });
+    });
+
     // Inicializar com idioma padrão português
     this.setFirebaseLanguage('pt');
+  }
+
+  /**
+   * Força a renovação do ID token e releitura da claim 'premium'.
+   * Usado logo após a confirmação de um pagamento aprovado.
+   */
+  async refreshPremiumStatus(): Promise<boolean> {
+    const usuario = this.currentUser();
+    if (!usuario) return false;
+    const resultado = await usuario.getIdTokenResult(true);
+    const premium = resultado.claims['premium'] === true;
+    this._isPremium.set(premium);
+    return premium;
   }
 
   /**

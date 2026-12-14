@@ -5,6 +5,7 @@ import { signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AnalyticsService } from '../../services/analytics.service';
 import { TeamsService } from '../teams.service';
 
 interface TransferTarget {
@@ -39,7 +40,8 @@ export class TeamDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private http: HttpClient,
-    private teamsService: TeamsService
+    private teamsService: TeamsService,
+    private analyticsService: AnalyticsService,
   ) {}
 
   ngOnInit() {
@@ -65,6 +67,7 @@ export class TeamDetailComponent implements OnInit {
         };
         this.team.set(teamWithProxyLogo);
         this.loading.set(false);
+        this.analyticsService.logTeamView(Number(response.id), response.name);
       },
       error: (err) => {
         console.error('Erro ao carregar detalhes da equipa:', err);

@@ -1,0 +1,63 @@
+@if (aberto()) {
+  <div
+    class="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm"
+    (click)="fecharModal()">
+    <div
+      class="w-full sm:max-w-md bg-soccer-card rounded-t-3xl sm:rounded-2xl border border-amber-400/20 p-6 shadow-2xl"
+      (click)="$event.stopPropagation()">
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white">{{ 'PREMIUM.TITULO' | translate }}</h2>
+        <button
+          type="button"
+          class="text-slate-400 text-xl leading-none"
+          [attr.aria-label]="'PREMIUM.FECHAR' | translate"
+          (click)="fecharModal()">
+          &times;
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-300 mb-5">{{ 'PREMIUM.SUBTITULO' | translate }}</p>
+
+      <ul class="space-y-2 mb-6 text-sm text-slate-200">
+        <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> {{ 'PREMIUM.BENEFICIO_1' | translate }}</li>
+        <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> {{ 'PREMIUM.BENEFICIO_2' | translate }}</li>
+        <li class="flex items-center gap-2"><span class="text-amber-400">&#10003;</span> {{ 'PREMIUM.BENEFICIO_3' | translate }}</li>
+      </ul>
+
+      <div class="rounded-xl border border-amber-400/30 bg-amber-400/5 p-4 text-center mb-5">
+        <p class="text-3xl font-extrabold text-amber-400">{{ preco().exibicao }}</p>
+        <p class="text-xs text-slate-400 mt-1">{{ chaveDescricaoPreco() | translate }}</p>
+      </div>
+
+      @if (erro()) {
+        <p class="text-xs text-red-400 mb-3 text-center">{{ erro() | translate }}</p>
+      }
+
+      @if (statusMensagem() === 'sucesso') {
+        <p class="text-xs text-soccer-green mb-3 text-center font-semibold">{{ 'PREMIUM.SUCESSO' | translate }}</p>
+      }
+      @if (statusMensagem() === 'pendente') {
+        <p class="text-xs text-amber-300 mb-3 text-center">{{ 'PREMIUM.PENDENTE' | translate }}</p>
+      }
+
+      @if (!aguardandoConfirmacao()) {
+        <button
+          type="button"
+          class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-soccer-green text-soccer-dark font-bold py-3 text-sm disabled:opacity-60"
+          [disabled]="processando()"
+          (click)="iniciarCheckout()">
+          {{ processando() ? ('PREMIUM.PROCESSANDO' | translate) : ('PREMIUM.CTA' | translate) }}
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="w-full rounded-xl border border-soccer-green text-soccer-green font-semibold py-3 text-sm disabled:opacity-60"
+          [disabled]="verificando()"
+          (click)="atualizarStatus()">
+          {{ verificando() ? ('PREMIUM.VERIFICANDO' | translate) : ('PREMIUM.JA_PAGUEI' | translate) }}
+        </button>
+      }
+    </div>
+  </div>
+}

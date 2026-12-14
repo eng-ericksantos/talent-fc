@@ -7,6 +7,16 @@
   "APP": {
     "NAME": "TalentFC"
   },
+  "PWA": {
+    "TITULO": "Install TalentFC",
+    "DICA_ANDROID": "Add it to your home screen for quick access and offline use.",
+    "DICA_IOS": "Tap Share, then \"Add to Home Screen\".",
+    "INSTALAR": "Install",
+    "FECHAR": "Close",
+    "IOS_STEPS_TITULO": "Install on iPhone",
+    "IOS_STEP_1": "1. Tap the Share icon in the Safari toolbar",
+    "IOS_STEP_2": "2. Select \"Add to Home Screen\""
+  },
   "LOGIN": {
     "TITLE": "Welcome to TalentFC",
     "SUBTITLE": "Sign in to access your dashboard",
@@ -27,7 +37,10 @@
     "ESQUECI_SENHA": "Forgot your password",
     "VOLTAR_LOGIN": "Back to login",
     "EMAIL_ENVIADO": "A recovery link has been sent to your email. Check your inbox and spam folder.",
-    "TEXTO_RECUPERACAO": "We'll send you a link to reset your password."
+    "TEXTO_RECUPERACAO": "We'll send you a link to reset your password.",
+    "FOOTER_PRIVACY": "Privacy",
+    "FOOTER_TERMS": "Terms of Use",
+    "PREMIUM_REQUIRED": "Sign in to unlock lifetime TalentFC PRO. The benefit is linked to your account."
   },
   "TABS": {
     "INSIGHTS": "Home",
@@ -42,7 +55,30 @@
     "ADMIN": "Admin"
   },
   "HEADER": {
-    "LOGOUT": "Sign Out"
+    "LOGOUT": "Sign Out",
+    "INSTALL_APP": "Install App",
+    "PRO_BUTTON": "PRO",
+    "PRO_ATIVO": "PRO ACTIVE",
+    "PRIVACY": "Privacy",
+    "TERMS": "Terms"
+  },
+  "PREMIUM": {
+    "TITULO": "TalentFC PRO",
+    "SUBTITULO": "Remove ads forever with a one-time payment.",
+    "BENEFICIO_1": "Ad-free, forever",
+    "BENEFICIO_2": "One-time lifetime payment",
+    "BENEFICIO_3": "Access on any device with your account",
+    "PRECO_DESC_BR": "Pagamento único vitalício • PIX imediato ou até 12x no cartão",
+    "PRECO_DESC_US": "One-time lifetime payment • Ad-free forever",
+    "PRECO_DESC_ES": "Pago único de por vida • Sin anuncios para siempre",
+    "CTA": "Unlock Lifetime Access",
+    "PROCESSANDO": "Opening checkout...",
+    "JA_PAGUEI": "I already paid / Refresh status",
+    "VERIFICANDO": "Checking...",
+    "SUCESSO": "Congrats! PRO access activated successfully.",
+    "PENDENTE": "We haven't detected your payment yet. Please wait a moment and try again.",
+    "ERRO": "Couldn't start the checkout. Please try again.",
+    "FECHAR": "Close"
   },
   "INSIGHTS": {
     "TITLE": "Insights Panel",

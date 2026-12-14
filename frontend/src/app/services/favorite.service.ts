@@ -2,6 +2,7 @@ import { Injectable, signal, effect } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { firstValueFrom } from 'rxjs';
+import { AnalyticsService } from './analytics.service';
 
 export interface Favorito {
   _id?: string;
@@ -18,7 +19,10 @@ export class FavoriteService {
   readonly carregando = signal(false);
   readonly erro = signal<string | null>(null);
 
-  constructor(private readonly http: HttpClient) {
+  constructor(
+    private readonly http: HttpClient,
+    private readonly analyticsService: AnalyticsService,
+  ) {
     this.carregarFavoritos();
   }
 
@@ -54,6 +58,7 @@ export class FavoriteService {
       if (atual.includes(idString)) {
         await firstValueFrom(this.http.delete(`${this.apiUrl}/${id}`));
         this.favoritosIds.set(atual.filter((i) => i !== idString));
+        this.analyticsService.logFavoriteToggle(id, jogadorNome ?? '', 'remove');
       } else {
         await firstValueFrom(
           this.http.post<Favorito>(this.apiUrl, {
@@ -62,6 +67,7 @@ export class FavoriteService {
           }),
         );
         this.favoritosIds.set([...atual, idString]);
+        this.analyticsService.logFavoriteToggle(id, jogadorNome ?? '', 'add');
       }
       this.erro.set(null);
     } catch (erro) {
@@ -87,6 +93,7 @@ export class FavoriteService {
         }),
       );
       this.favoritosIds.set([...atual, idString]);
+      this.analyticsService.logFavoriteToggle(id, jogadorNome ?? '', 'add');
       this.erro.set(null);
     } catch (erro) {
       console.error('[FavoriteService] Erro ao adicionar favorito:', erro);
@@ -94,7 +101,7 @@ export class FavoriteService {
     }
   }
 
-  async removerFavorito(eaPlayerId: string | number): Promise<void> {
+  async removerFavorito(eaPlayerId: string | number, jogadorNome?: string): Promise<void> {
     const id = Number(eaPlayerId);
     const idString = String(id);
     const atual = this.favoritosIds();
@@ -106,6 +113,7 @@ export class FavoriteService {
     try {
       await firstValueFrom(this.http.delete(`${this.apiUrl}/${id}`));
       this.favoritosIds.set(atual.filter((i) => i !== idString));
+      this.analyticsService.logFavoriteToggle(id, jogadorNome ?? '', 'remove');
       this.erro.set(null);
     } catch (erro) {
       console.error('[FavoriteService] Erro ao remover favorito:', erro);

@@ -14,6 +14,10 @@ services:
       - NODE_ENV=production
       - MONGODB_URI=mongodb://mongo:27017/talentfc
       - PORT=3000
+      - MERCADOPAGO_ACCESS_TOKEN=${MERCADOPAGO_ACCESS_TOKEN}
+      - MERCADOPAGO_WEBHOOK_SECRET=${MERCADOPAGO_WEBHOOK_SECRET}
+      - FRONTEND_URL=${FRONTEND_URL:-https://talentfc.app}
+      - BACKEND_PUBLIC_URL=${BACKEND_PUBLIC_URL:-https://api.talentfc.app}
     depends_on:
       mongo:
         condition: service_healthy

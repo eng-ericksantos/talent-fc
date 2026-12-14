@@ -7,6 +7,7 @@ import { addIcons } from 'ionicons';
 import { heart, heartOutline } from 'ionicons/icons';
 import { environment } from '../../environments/environment';
 import { Jogador } from '../models/player.model';
+import { AnalyticsService } from '../services/analytics.service';
 import { FavoriteService } from '../services/favorite.service';
 import { PlayerService } from '../services/player.service';
 
@@ -19,6 +20,10 @@ import { PlayerService } from '../services/player.service';
 export class SearchPage {
   readonly playerService = inject(PlayerService);
   readonly favoritoService = inject(FavoriteService);
+  private readonly analyticsService = inject(AnalyticsService);
+
+  // Debounce do evento de analytics — evita um disparo por tecla digitada
+  private buscaDebounceTimer?: ReturnType<typeof setTimeout>;
 
   // Carregar países do arquivo JSON
   private countries: string[] = [];
@@ -75,6 +80,22 @@ export class SearchPage {
     this.isFilterOpen.update((value) => !value);
   };
 
+  readonly onSearchInput = (valor: string) => {
+    this.playerService.searchQuery.set(valor);
+
+    clearTimeout(this.buscaDebounceTimer);
+    const termo = valor.trim();
+    if (!termo) return;
+
+    this.buscaDebounceTimer = setTimeout(() => {
+      this.analyticsService.logPlayerSearch(termo, {
+        maxAge: this.maxAge(),
+        minPot: this.minPot(),
+        position: this.position() || undefined,
+      });
+    }, 800);
+  };
+
   readonly selecionarPais = (pais: string) => {
     this.country.set(pais);
     this.countryQuery.set('');
@@ -95,6 +116,15 @@ export class SearchPage {
       country: this.country(),
     });
     this.isFilterOpen.set(false);
+
+    const termo = this.playerService.searchQuery().trim();
+    if (termo) {
+      this.analyticsService.logPlayerSearch(termo, {
+        maxAge: this.maxAge(),
+        minPot: this.minPot(),
+        position: this.position() || undefined,
+      });
+    }
   };
 
   readonly limparFoto = (event: Event) => {

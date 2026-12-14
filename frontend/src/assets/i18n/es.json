@@ -7,6 +7,16 @@
   "APP": {
     "NAME": "TalentFC"
   },
+  "PWA": {
+    "TITULO": "Instala TalentFC",
+    "DICA_ANDROID": "Agrégalo a la pantalla de inicio para acceso rápido y uso sin conexión.",
+    "DICA_IOS": "Toca en Compartir y luego en \"Agregar a pantalla de inicio\".",
+    "INSTALAR": "Instalar",
+    "FECHAR": "Cerrar",
+    "IOS_STEPS_TITULO": "Instalar en iPhone",
+    "IOS_STEP_1": "1. Toca el icono de Compartir en la barra de Safari",
+    "IOS_STEP_2": "2. Selecciona \"Agregar a pantalla de inicio\""
+  },
   "LOGIN": {
     "TITLE": "Bienvenido a TalentFC",
     "SUBTITLE": "Inicia sesion para acceder a tu panel",
@@ -27,7 +37,10 @@
     "ESQUECI_SENHA": "Olvide mi contrasena",
     "VOLTAR_LOGIN": "Volver al inicio de sesion",
     "EMAIL_ENVIADO": "Se ha enviado un enlace de recuperacion a tu correo electronico. Verifica tu bandeja de entrada y carpeta de spam.",
-    "TEXTO_RECUPERACAO": "Te enviaremos un enlace para recuperar tu contrasena."
+    "TEXTO_RECUPERACAO": "Te enviaremos un enlace para recuperar tu contrasena.",
+    "FOOTER_PRIVACY": "Privacidad",
+    "FOOTER_TERMS": "Terminos de Uso",
+    "PREMIUM_REQUIRED": "Inicia sesion para desbloquear el TalentFC PRO de por vida. El beneficio queda vinculado a tu cuenta."
   },
   "TABS": {
     "INSIGHTS": "Inicio",
@@ -42,7 +55,30 @@
     "ADMIN": "Admin"
   },
   "HEADER": {
-    "LOGOUT": "Cerrar Sesion"
+    "LOGOUT": "Cerrar Sesion",
+    "INSTALL_APP": "Instalar App",
+    "PRO_BUTTON": "PRO",
+    "PRO_ATIVO": "PRO ACTIVO",
+    "PRIVACY": "Privacidad",
+    "TERMS": "Terminos"
+  },
+  "PREMIUM": {
+    "TITULO": "TalentFC PRO",
+    "SUBTITULO": "Elimina los anuncios para siempre con un pago unico.",
+    "BENEFICIO_1": "Sin anuncios, para siempre",
+    "BENEFICIO_2": "Pago unico de por vida",
+    "BENEFICIO_3": "Acceso en cualquier dispositivo con tu cuenta",
+    "PRECO_DESC_BR": "Pagamento unico vitalicio - PIX imediato ou ate 12x no cartao",
+    "PRECO_DESC_US": "One-time lifetime payment - Ad-free forever",
+    "PRECO_DESC_ES": "Pago unico de por vida - Sin anuncios para siempre",
+    "CTA": "Desbloquear Acceso de Por Vida",
+    "PROCESSANDO": "Abriendo pago...",
+    "JA_PAGUEI": "Ya pague / Actualizar estado",
+    "VERIFICANDO": "Verificando...",
+    "SUCESSO": "Felicidades! Acceso PRO activado con exito.",
+    "PENDENTE": "Aun no detectamos tu pago. Espera un momento e intenta de nuevo.",
+    "ERRO": "No se pudo iniciar el pago. Intenta de nuevo.",
+    "FECHAR": "Cerrar"
   },
   "INSIGHTS": {
     "TITLE": "Panel de Insights",

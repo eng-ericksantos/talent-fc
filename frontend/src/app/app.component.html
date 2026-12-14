@@ -1,3 +1,37 @@
 <ion-app>
   <ion-router-outlet></ion-router-outlet>
+
+  @if (pwaInstalacao.exibirDica()) {
+    <div class="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-w-md items-center gap-3 rounded-t-2xl border-t border-soccerGreen/30 bg-soccerCard px-4 py-3 shadow-lg animate-slide-down">
+      <img src="assets/icon/icon-72x72.png" alt="TalentFC" class="h-10 w-10 rounded-lg" />
+
+      <div class="flex-1 text-sm text-white">
+        <p class="font-semibold">{{ 'PWA.TITULO' | translate }}</p>
+        @if (pwaInstalacao.ehIosNavegador() && !pwaInstalacao.podeInstalar()) {
+          <p class="text-xs text-slate-300">{{ 'PWA.DICA_IOS' | translate }}</p>
+        } @else {
+          <p class="text-xs text-slate-300">{{ 'PWA.DICA_ANDROID' | translate }}</p>
+        }
+      </div>
+
+      @if (pwaInstalacao.podeInstalar()) {
+        <button
+          type="button"
+          class="rounded-lg bg-soccerGreen px-3 py-2 text-xs font-semibold text-soccerDark"
+          (click)="pwaInstalacao.instalar()"
+        >
+          {{ 'PWA.INSTALAR' | translate }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="px-2 text-lg text-slate-400"
+        [attr.aria-label]="'PWA.FECHAR' | translate"
+        (click)="pwaInstalacao.dispensarDica()"
+      >
+        &times;
+      </button>
+    </div>
+  }
 </ion-app>

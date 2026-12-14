@@ -10,16 +10,39 @@ from math_engine import filtrar_candidatos_zidane
 
 app = FastAPI(title="TalentFC Data Worker")
 
-CAMINHO_CSV: Path = Path(__file__).resolve().parent.parent / "data" / "ea_fc26_players.csv"
+CAMINHO_CSV: Path = Path(__file__).resolve().parent.parent / "data" / "ea_fc27_players.csv"
 
-# Sub-atributos brutos além dos 6 usados no motor Zidane — mantidos com o nome original da EA
-COLUNAS_ESTENDIDAS: list[str] = [
-    "defensiveAwareness", "standingTackle", "slidingTackle", "longPassing", "sprintSpeed",
-    "acceleration", "finishing", "shotPower", "longShots", "crossing", "headingAccuracy",
-    "strength", "reactions", "balance", "jumping", "penalties", "curve", "freeKickAccuracy",
-    "positioning", "volleys", "aggression", "gkReflexes", "gkDiving", "gkHandling",
-    "gkPositioning", "gkKicking",
-]
+# O CSV oficial da EA (a partir do FC 27) passou a usar snake_case nas colunas.
+# Mapeamos nome-antigo (camelCase, usado nas chaves do Mongo) -> nome-novo (coluna no CSV)
+# para que o schema do banco e o restante do sistema continuem inalterados.
+COLUNAS_ESTENDIDAS: dict[str, str] = {
+    "defensiveAwareness": "defending_awareness",
+    "standingTackle": "defending_standing_tackle",
+    "slidingTackle": "defending_sliding_tackle",
+    "longPassing": "skill_long_passing",
+    "sprintSpeed": "movement_sprint_speed",
+    "acceleration": "movement_acceleration",
+    "finishing": "attacking_finishing",
+    "shotPower": "power_shot_power",
+    "longShots": "power_long_shots",
+    "crossing": "attacking_crossing",
+    "headingAccuracy": "attacking_heading_accuracy",
+    "strength": "power_strength",
+    "reactions": "movement_reactions",
+    "balance": "movement_balance",
+    "jumping": "power_jumping",
+    "penalties": "mentality_penalties",
+    "curve": "skill_curve",
+    "freeKickAccuracy": "skill_fk_accuracy",
+    "positioning": "mentality_positioning",
+    "volleys": "attacking_volleys",
+    "aggression": "mentality_aggression",
+    "gkReflexes": "goalkeeping_reflexes",
+    "gkDiving": "goalkeeping_diving",
+    "gkHandling": "goalkeeping_handling",
+    "gkPositioning": "goalkeeping_positioning",
+    "gkKicking": "goalkeeping_kicking",
+}
 
 
 def _calcular_idade(nascimento: pd.Timestamp) -> int:
@@ -54,15 +77,15 @@ def _inferir_categoria(idade: int, overall: int, potencial: int) -> str:
 
 
 def _linha_para_documento(linha: "pd.Series[object]") -> dict:
-    """Mapeia uma linha do DataFrame oficial da EA (ea_fc26_players.csv) para o schema do MongoDB."""
-    overall = int(linha["overallRating"])
+    """Mapeia uma linha do DataFrame oficial da EA (ea_fc27_players.csv) para o schema do MongoDB."""
+    overall = int(linha["overall_rating"])
     idade = _calcular_idade(linha["birthdate"])
     potencial = _estimar_potencial(overall, idade)
-    nome_comum = str(linha["commonName"]).strip()
-    nome = nome_comum if nome_comum and nome_comum.lower() != "nan" else f"{linha['firstName']} {linha['lastName']}".strip()
+    nome_comum = str(linha["common_name"]).strip()
+    nome = nome_comum if nome_comum and nome_comum.lower() != "nan" else f"{linha['first_name']} {linha['last_name']}".strip()
 
     return {
-        "eaPlayerId": int(linha["id"]),
+        "eaPlayerId": int(linha["player_id"]),
         "nome": nome,
         "idade": idade,
         "overall": overall,
@@ -71,20 +94,22 @@ def _linha_para_documento(linha: "pd.Series[object]") -> dict:
         "nacionalidade": linha["nationality"],
         "valorMercado": _estimar_valor_mercado(overall, potencial),
         "categoria": _inferir_categoria(idade, overall, potencial),
-        "resistencia": int(linha["stamina"]),
-        "interceptacoes": int(linha["interceptions"]),
-        "ritmo": int(linha["pac"]),
-        "finalizacao": int(linha["sho"]),
-        "habilidades": int(linha["skillMoves"]),
+        "resistencia": int(linha["power_stamina"]),
+        "interceptacoes": int(linha["mentality_interceptions"]),
+        "ritmo": int(linha["pace"]),
+        "finalizacao": int(linha["shooting"]),
+        "habilidades": int(linha["skill_moves"]),
         "atributos": {
-            "visao": int(linha["vision"]),
-            "passe_curto": int(linha["shortPassing"]),
-            "controle_bola": int(linha["ballControl"]),
-            "compostura": int(linha["composure"]),
+            "visao": int(linha["mentality_vision"]),
+            "passe_curto": int(linha["attacking_short_passing"]),
+            "controle_bola": int(linha["skill_ball_control"]),
+            "compostura": int(linha["mentality_composure"]),
             "drible": int(linha["dribbling"]),
-            "agilidade": int(linha["agility"]),
+            "agilidade": int(linha["movement_agility"]),
         },
-        "atributosEstendidos": {coluna: int(linha[coluna]) for coluna in COLUNAS_ESTENDIDAS},
+        "atributosEstendidos": {
+            nome_antigo: int(linha[coluna_nova]) for nome_antigo, coluna_nova in COLUNAS_ESTENDIDAS.items()
+        },
     }
 
 

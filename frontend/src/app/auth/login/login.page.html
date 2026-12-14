@@ -24,6 +24,12 @@
           <p class="text-sm text-slate-400 font-medium animate-fade-in delay-300">{{ 'LOGIN.SUBTITLE' | translate }}</p>
         </div>
 
+        @if (avisoPremium()) {
+          <div class="mb-5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-300 animate-fade-in">
+            {{ 'LOGIN.PREMIUM_REQUIRED' | translate }}
+          </div>
+        }
+
         <!-- Card com Glassmorphism -->
         <div class="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8 shadow-2xl">
           <!-- Conteúdo condicional baseado no viewMode -->
@@ -291,6 +297,11 @@
         <!-- Rodapé -->
         <p class="text-center text-slate-500 text-xs mt-8 max-w-sm mx-auto leading-relaxed animate-fade-in delay-1100">
           {{ 'LOGIN.AVISO' | translate }}
+        </p>
+        <p class="text-center text-xs mt-3 animate-fade-in delay-1100">
+          <a routerLink="/privacy" class="text-slate-500 hover:text-slate-300 hover:underline">{{ 'LOGIN.FOOTER_PRIVACY' | translate }}</a>
+          <span class="text-slate-600 mx-2">&middot;</span>
+          <a routerLink="/terms" class="text-slate-500 hover:text-slate-300 hover:underline">{{ 'LOGIN.FOOTER_TERMS' | translate }}</a>
         </p>
       </div>
     </div>

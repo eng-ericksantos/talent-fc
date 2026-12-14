@@ -28,6 +28,7 @@ export class PlayersController {
   }
 
   @Get()
+  @UseInterceptors(CacheInterceptor)
   @ApiOperation({
     summary: 'Listar jogadores',
     description:

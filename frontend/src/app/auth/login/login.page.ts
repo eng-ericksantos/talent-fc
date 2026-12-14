@@ -1,8 +1,9 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Auth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, AuthError, createUserWithEmailAndPassword, sendPasswordResetEmail } from '@angular/fire/auth';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IonApp, IonContent } from '@ionic/angular/standalone';
 import { LanguageSelectorComponent } from '../../shared/language-selector/language-selector.component';
@@ -21,11 +22,13 @@ type ViewMode = 'login' | 'register' | 'forgot';
     IonApp,
     IonContent,
     LanguageSelectorComponent,
+    RouterLink,
   ],
 })
 export class LoginPage {
   private readonly auth = inject(Auth);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
 
   readonly viewMode = signal<ViewMode>('login');
@@ -34,6 +37,10 @@ export class LoginPage {
   readonly carregandoGoogle = signal(false);
   readonly erro = signal<string | null>(null);
   readonly sucesso = signal<string | null>(null);
+
+  // Veio do fluxo "Desbloquear PRO" sem estar logado — exibe aviso de que o benefício fica vinculado à conta
+  private readonly queryParams = toSignal(this.route.queryParamMap, { initialValue: null });
+  readonly avisoPremium = computed(() => this.queryParams()?.get('premium') === '1');
 
   constructor() {
     this.formulario = this.fb.group({

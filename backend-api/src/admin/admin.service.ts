@@ -1,4 +1,6 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, Inject } from '@nestjs/common';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import type { Cache } from 'cache-manager';
 import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -35,6 +37,7 @@ export class AdminService {
     private readonly httpService: HttpService,
     private readonly configService: ConfigService,
     @InjectModel(Jogador.name) private jogadorModel: Model<Jogador>,
+    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {
     this.workerUrl = this.configService.get<string>(
       'DATA_WORKER_URL',
@@ -244,6 +247,10 @@ export class AdminService {
 
       // Executa bulkWrite
       const resultado = await this.jogadorModel.bulkWrite(operacoesBulk);
+
+      // Invalida o cache global — dados mudaram, respostas antigas não são mais válidas
+      // cache-manager v7 renomeou reset() para clear()
+      await this.cacheManager.clear();
 
       return {
         sucesso: true,

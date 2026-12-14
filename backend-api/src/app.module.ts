@@ -2,11 +2,13 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { CacheModule } from '@nestjs/cache-manager';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { PlayersModule } from './players/players.module';
 import { FavoritesModule } from './favorites/favorites.module';
 import { TeamsModule } from './teams/teams.module';
+import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
@@ -19,6 +21,10 @@ import { TeamsModule } from './teams/teams.module';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
+    }),
+    CacheModule.register({
+      isGlobal: true,
+      ttl: 86400000, // 24 horas — dados só mudam via upload de CSV pelo admin
     }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
@@ -35,6 +41,7 @@ import { TeamsModule } from './teams/teams.module';
     AdminModule,
     FavoritesModule,
     TeamsModule,
+    PaymentsModule,
   ],
   providers: [
     {

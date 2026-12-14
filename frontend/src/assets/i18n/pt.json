@@ -7,6 +7,16 @@
   "APP": {
     "NAME": "TalentFC"
   },
+  "PWA": {
+    "TITULO": "Instale o TalentFC",
+    "DICA_ANDROID": "Adicione à tela de início para acesso rápido e uso offline.",
+    "DICA_IOS": "Toque em Compartilhar e depois em \"Adicionar à Tela de Início\".",
+    "INSTALAR": "Instalar",
+    "FECHAR": "Fechar",
+    "IOS_STEPS_TITULO": "Instalar no iPhone",
+    "IOS_STEP_1": "1. Toque no ícone de Compartilhar na barra do Safari",
+    "IOS_STEP_2": "2. Selecione \"Adicionar à Tela de Início\""
+  },
   "LOGIN": {
     "TITLE": "Bem-vindo ao TalentFC",
     "SUBTITLE": "Faça login para acessar seu painel",
@@ -27,7 +37,10 @@
     "ESQUECI_SENHA": "Esqueci minha senha",
     "VOLTAR_LOGIN": "Voltar para o login",
     "EMAIL_ENVIADO": "Um link de recuperação foi enviado para o seu email. Verifique a caixa de entrada e spam.",
-    "TEXTO_RECUPERACAO": "Enviaremos um link para recuperar sua senha."
+    "TEXTO_RECUPERACAO": "Enviaremos um link para recuperar sua senha.",
+    "FOOTER_PRIVACY": "Privacidade",
+    "FOOTER_TERMS": "Termos de Uso",
+    "PREMIUM_REQUIRED": "Faça login para desbloquear o TalentFC PRO vitalício. O benefício fica vinculado à sua conta."
   },
   "TABS": {
     "INSIGHTS": "Início",
@@ -42,7 +55,30 @@
     "ADMIN": "Admin"
   },
   "HEADER": {
-    "LOGOUT": "Sair"
+    "LOGOUT": "Sair",
+    "INSTALL_APP": "Instalar App",
+    "PRO_BUTTON": "PRO",
+    "PRO_ATIVO": "PRO ATIVO",
+    "PRIVACY": "Privacidade",
+    "TERMS": "Termos"
+  },
+  "PREMIUM": {
+    "TITULO": "TalentFC PRO",
+    "SUBTITULO": "Remova os anúncios para sempre com um pagamento único.",
+    "BENEFICIO_1": "Sem anúncios, para sempre",
+    "BENEFICIO_2": "Pagamento único vitalício",
+    "BENEFICIO_3": "Acesso em qualquer dispositivo com sua conta",
+    "PRECO_DESC_BR": "Pagamento único vitalício • PIX imediato ou até 12x no cartão",
+    "PRECO_DESC_US": "One-time lifetime payment • Ad-free forever",
+    "PRECO_DESC_ES": "Pago único de por vida • Sin anuncios para siempre",
+    "CTA": "Desbloquear Acesso Vitalício",
+    "PROCESSANDO": "Abrindo pagamento...",
+    "JA_PAGUEI": "Já paguei / Atualizar status",
+    "VERIFICANDO": "Verificando...",
+    "SUCESSO": "Parabéns! Acesso PRO ativado com sucesso.",
+    "PENDENTE": "Ainda não identificamos seu pagamento. Aguarde alguns instantes e tente novamente.",
+    "ERRO": "Não foi possível iniciar o pagamento. Tente novamente.",
+    "FECHAR": "Fechar"
   },
   "INSIGHTS": {
     "TITLE": "Painel de Insights",

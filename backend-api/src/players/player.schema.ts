@@ -10,10 +10,10 @@ export class Jogador {
   @Prop({ required: true, unique: true, index: true })
   eaPlayerId: number;
 
-  @Prop({ required: true })
+  @Prop({ required: true, index: true })
   nome: string;
 
-  @Prop({ required: true })
+  @Prop({ required: true, index: true })
   idade: number;
 
   @Prop({ required: true })

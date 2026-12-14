@@ -10,7 +10,7 @@
         type="search"
         autocomplete="off"
         [ngModel]="playerService.searchQuery()"
-        (ngModelChange)="playerService.searchQuery.set($event)"
+        (ngModelChange)="onSearchInput($event)"
         [placeholder]="'SEARCH.PLACEHOLDER' | translate"
         class="flex-1 bg-transparent text-sm text-slate-100 placeholder-slate-500 outline-none"
       />
