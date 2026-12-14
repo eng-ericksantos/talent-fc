@@ -44,7 +44,7 @@
       @if (!aguardandoConfirmacao()) {
         <button
           type="button"
-          class="w-full rounded-xl bg-gradient-to-r from-amber-400 to-soccer-green text-soccer-dark font-bold py-3 text-sm disabled:opacity-60"
+          class="w-full min-h-12 rounded-xl! bg-gradient-to-r from-amber-400 to-soccer-green text-soccer-dark font-bold py-3.5! text-sm disabled:opacity-60"
           [disabled]="processando()"
           (click)="iniciarCheckout()">
           {{ processando() ? ('PREMIUM.PROCESSANDO' | translate) : ('PREMIUM.CTA' | translate) }}
@@ -52,7 +52,7 @@
       } @else {
         <button
           type="button"
-          class="w-full rounded-xl border border-soccer-green text-soccer-green font-semibold py-3 text-sm disabled:opacity-60"
+          class="w-full min-h-12 rounded-xl! border border-soccer-green text-soccer-green font-semibold py-3.5! text-sm disabled:opacity-60"
           [disabled]="verificando()"
           (click)="atualizarStatus()">
           {{ verificando() ? ('PREMIUM.VERIFICANDO' | translate) : ('PREMIUM.JA_PAGUEI' | translate) }}

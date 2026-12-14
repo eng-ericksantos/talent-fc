@@ -30,6 +30,7 @@ export class SearchPage {
   private countryCodes: Record<string, string> = {};
 
   readonly isFilterOpen = signal(false);
+  readonly minAge = signal(18);
   readonly maxAge = signal(21);
   readonly minPot = signal(80);
   readonly maxPot = signal(99);
@@ -109,6 +110,7 @@ export class SearchPage {
 
   readonly aplicarFiltros = () => {
     this.playerService.setSearchFilters({
+      minAge: this.minAge(),
       maxAge: this.maxAge(),
       minPot: this.minPot(),
       maxPot: this.maxPot(),

@@ -62,6 +62,24 @@
       </button>
     </div>
 
+    <!-- Idade Mínima -->
+    <div class="mb-6">
+      <label class="block text-sm font-semibold text-slate-300 mb-2">
+        {{ 'SEARCH.MIN_AGE' | translate }}: <span class="text-soccer-green">{{ minAge() }}</span>
+      </label>
+      <input
+        type="range"
+        min="15"
+        max="40"
+        [value]="minAge()"
+        (change)="minAge.set(+$any($event.target).value)"
+        class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-soccer-green">
+      <div class="flex justify-between text-xs text-slate-500 mt-1">
+        <span>15</span>
+        <span>40</span>
+      </div>
+    </div>
+
     <!-- Idade Máxima -->
     <div class="mb-6">
       <label class="block text-sm font-semibold text-slate-300 mb-2">

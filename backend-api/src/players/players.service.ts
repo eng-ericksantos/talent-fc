@@ -70,7 +70,7 @@ export class PlayersService {
     query: string,
     page = 1,
     limit = 20,
-    filtros?: { maxAge?: string; minPot?: string; maxPot?: string; position?: string; country?: string },
+    filtros?: { minAge?: string; maxAge?: string; minPot?: string; maxPot?: string; position?: string; country?: string },
   ): Promise<RespostaPaginada<JogadorDocument>> {
     const chaveLenda = query.trim().toLowerCase();
     const perfilLenda = LEGEND_PROFILES[chaveLenda];
@@ -88,8 +88,11 @@ export class PlayersService {
 
     // Aplicar filtros avançados
     if (filtros) {
+      if (filtros.minAge) {
+        filtro['idade'] = { $gte: Number(filtros.minAge) };
+      }
       if (filtros.maxAge) {
-        filtro['idade'] = { $lte: Number(filtros.maxAge) };
+        filtro['idade'] = { ...filtro['idade'], $lte: Number(filtros.maxAge) };
       }
       if (filtros.minPot) {
         filtro['potencial'] = { $gte: Number(filtros.minPot) };

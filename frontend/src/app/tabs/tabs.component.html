@@ -1,24 +1,24 @@
 <div class="flex flex-col h-screen bg-soccer-dark">
 
   <!-- Cabeçalho -->
-  <header class="shrink-0 flex justify-between items-center p-4 border-b border-slate-800 bg-soccer-dark gap-4">
+  <header class="shrink-0 flex justify-between items-center p-2 sm:p-4 border-b border-slate-800 bg-soccer-dark gap-2 sm:gap-4">
     <!-- Logo -->
-    <span class="font-extrabold text-2xl tracking-tight select-none flex-shrink-0">
+    <span class="font-extrabold text-xl sm:text-2xl tracking-tight select-none flex-shrink-0">
       <span class="text-soccer-green">Talent</span><span class="text-white">FC</span>
     </span>
 
     <!-- Espaçador flexível -->
-    <div class="flex-1"></div>
+    <div class="flex-1 min-w-0"></div>
 
     <!-- Controles direitos (Install + PRO + Language Selector + Logout) -->
-    <div class="flex gap-4 items-center flex-shrink-0">
+    <div class="flex gap-1 sm:gap-4 items-center flex-shrink-0">
       <!-- Instalar App (oculto se já instalado em modo standalone) -->
       @if (!pwaInstalacao.jaInstalado() && (pwaInstalacao.podeInstalar() || pwaInstalacao.ehIosNavegador())) {
         <button
           type="button"
           (click)="clicarInstalar()"
           title="{{ 'HEADER.INSTALL_APP' | translate }}"
-          class="flex items-center gap-1.5 px-2.5 h-10 flex-shrink-0 rounded-lg text-xs font-semibold text-slate-400 hover:text-soccer-green hover:bg-soccer-green/5 transition-all duration-200 cursor-pointer border border-transparent hover:border-soccer-green/30">
+          class="flex items-center justify-center gap-1.5 w-8 sm:w-auto sm:px-2.5 h-8 sm:h-10 flex-shrink-0 rounded-lg text-xs font-semibold text-slate-400 hover:text-soccer-green hover:bg-soccer-green/5 transition-all duration-200 cursor-pointer border border-transparent hover:border-soccer-green/30">
           <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
           </svg>
@@ -28,14 +28,14 @@
 
       <!-- Botão/selo PRO -->
       @if (authService.isPremium()) {
-        <span class="px-2.5 h-8 flex items-center rounded-lg text-[10px] font-bold uppercase tracking-wide text-amber-400 border border-amber-400/30 bg-amber-400/5">
+        <span class="px-3 sm:px-4 h-8 flex items-center rounded-full text-[10px] font-bold uppercase tracking-wide text-amber-400 border border-amber-400/30 bg-amber-400/5">
           {{ 'HEADER.PRO_ATIVO' | translate }}
         </span>
       } @else {
         <button
           type="button"
           (click)="premiumModalAberto.set(true)"
-          class="px-3 h-8 flex items-center rounded-lg text-[10px] font-extrabold uppercase tracking-wide text-soccer-dark bg-gradient-to-r from-amber-400 to-soccer-green hover:brightness-110 transition-all cursor-pointer">
+          class="min-w-12 sm:min-w-14 px-3! sm:px-5! h-8 flex items-center justify-center rounded-full! text-[10px] font-extrabold uppercase tracking-wide text-soccer-dark bg-gradient-to-r from-amber-400 to-soccer-green hover:brightness-110 transition-all cursor-pointer">
           {{ 'HEADER.PRO_BUTTON' | translate }}
         </button>
       }
@@ -44,7 +44,7 @@
       <app-language-selector />
 
       <!-- Divisor visual -->
-      <div class="h-6 w-px bg-slate-700/50"></div>
+      <div class="hidden sm:block h-6 w-px bg-slate-700/50"></div>
 
       <!-- Botão de logout com largura fixa -->
       @if (authService.isAuthenticated()) {
@@ -52,7 +52,7 @@
           type="button"
           (click)="authService.logout()"
           title="{{ 'HEADER.LOGOUT' | translate }}"
-          class="flex items-center justify-center gap-2 w-12 h-10 flex-shrink-0 rounded-lg text-sm font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/5 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/30"
+          class="flex items-center justify-center gap-2 w-8 sm:w-12 h-8 sm:h-10 flex-shrink-0 rounded-lg text-sm font-semibold text-slate-400 hover:text-red-400 hover:bg-red-500/5 transition-all duration-200 cursor-pointer border border-transparent hover:border-red-500/30"
           [attr.aria-label]="'HEADER.LOGOUT' | translate">
           <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -127,13 +127,6 @@
           </span>
         </a>
       }
-    </div>
-
-    <!-- Links legais discretos (requisito de aprovação no AdSense) -->
-    <div class="flex items-center justify-center gap-3 mt-1.5">
-      <a routerLink="/privacy" class="text-[9px] text-white/20 hover:text-white/50">{{ 'HEADER.PRIVACY' | translate }}</a>
-      <span class="text-[9px] text-white/10">&middot;</span>
-      <a routerLink="/terms" class="text-[9px] text-white/20 hover:text-white/50">{{ 'HEADER.TERMS' | translate }}</a>
     </div>
   </nav>
 

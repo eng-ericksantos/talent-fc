@@ -7,6 +7,7 @@ import { Jogador, RespostaPaginada } from '../models/player.model';
 type Categoria = 'wonderkid' | 'gem' | 'veteran';
 
 export interface SearchFilters {
+  minAge?: number;
   maxAge?: number;
   minPot?: number;
   maxPot?: number;
@@ -146,6 +147,9 @@ export class PlayerService {
     const filtros = this.#filtros();
     let url = `${environment.apiUrl}/players?search=${encodeURIComponent(query)}&page=${pagina}&limit=20`;
 
+    if (filtros.minAge) {
+      url += `&minAge=${filtros.minAge}`;
+    }
     if (filtros.maxAge) {
       url += `&maxAge=${filtros.maxAge}`;
     }

@@ -117,6 +117,7 @@
     "HINT": "Escribe el nombre de un jugador o encuentra al heredero de una leyenda (ej: Zidane, Ronaldinho, Pele).",
     "CLEAR_SEARCH": "Limpiar busqueda",
     "ADVANCED_FILTERS": "Filtros Avanzados",
+    "MIN_AGE": "Edad Mínima",
     "MAX_AGE": "Edad Maxima",
     "MIN_POT": "Potencial Minimo",
     "POSITION": "Posicion",

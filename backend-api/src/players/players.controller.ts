@@ -36,9 +36,10 @@ export class PlayersController {
       'Quando o parâmetro `search` é informado, filtra por nome, nacionalidade ou posição — ' +
       'ou, se o termo bater com uma lenda conhecida (ex: "zidane", "ronaldinho"), ativa o ' +
       'Modo Herdeiros da Lenda e retorna `legendMatched` com a chave da lenda ativada. ' +
-      'Suporta filtros avançados: maxAge, minPot, maxPot, position e country.',
+      'Suporta filtros avançados: minAge, maxAge, minPot, maxPot, position e country.',
   })
   @ApiQuery({ name: 'search', required: false, description: 'Busca parcial por nome/nacionalidade/posição, ou o nome de uma lenda (zidane, ronaldinho, kante, ronaldo)' })
+  @ApiQuery({ name: 'minAge', required: false, description: 'Idade mínima do jogador (15-40)' })
   @ApiQuery({ name: 'maxAge', required: false, description: 'Idade máxima do jogador (15-40)' })
   @ApiQuery({ name: 'minPot', required: false, description: 'Potencial mínimo do jogador (70-99)' })
   @ApiQuery({ name: 'maxPot', required: false, description: 'Potencial máximo do jogador (70-99)' })
@@ -49,6 +50,7 @@ export class PlayersController {
   @ApiResponse({ status: 200, description: 'Objeto paginado { data, total, page, totalPages }.' })
   async listarTodos(
     @Query('search') query?: string,
+    @Query('minAge') minAge?: string,
     @Query('maxAge') maxAge?: string,
     @Query('minPot') minPot?: string,
     @Query('maxPot') maxPot?: string,
@@ -59,7 +61,7 @@ export class PlayersController {
   ) {
     const paginaNum = Math.max(1, parseInt(page, 10) || 1);
     const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
-    if (query) return this.playersService.search(query, paginaNum, limitNum, { maxAge, minPot, maxPot, position, country });
+    if (query) return this.playersService.search(query, paginaNum, limitNum, { minAge, maxAge, minPot, maxPot, position, country });
     return this.playersService.findAll(paginaNum, limitNum);
   }
 

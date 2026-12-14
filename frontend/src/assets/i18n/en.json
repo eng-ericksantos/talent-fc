@@ -117,6 +117,7 @@
     "HINT": "Type a player name or find the heir of a legend (e.g. 'Zidane', 'Ronaldinho', 'Pelé').",
     "CLEAR_SEARCH": "Clear search",
     "ADVANCED_FILTERS": "Advanced Filters",
+    "MIN_AGE": "Minimum Age",
     "MAX_AGE": "Maximum Age",
     "MIN_POT": "Minimum Potential",
     "POSITION": "Position",
