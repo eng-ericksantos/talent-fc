@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -8,11 +7,11 @@ export class TeamsService {
   constructor() {}
 
   /**
-   * Gera a URL do proxy de logo da equipa
-   * @param teamId ID da equipa no SoFIFA
-   * @returns URL do proxy local
+   * Gera a URL da logo da equipa, servida como asset local
+   * (os IDs antigos do SoFIFA apontavam para escudos de outros clubes)
+   * @param teamId ID interno da equipa
    */
   getTeamLogoUrl(teamId: string): string {
-    return `${environment.apiUrl}/teams/proxy-logo?id=${teamId}`;
+    return `/assets/teams/${teamId}.png`;
   }
 }
