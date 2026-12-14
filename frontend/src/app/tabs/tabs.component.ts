@@ -3,7 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { IonIcon } from '@ionic/angular/standalone';
 import { TranslatePipe } from '@ngx-translate/core';
 import { addIcons } from 'ionicons';
-import { heartOutline, homeOutline, searchOutline, settingsOutline } from 'ionicons/icons';
+import { heartOutline, homeOutline, peopleOutline, searchOutline, settingsOutline } from 'ionicons/icons';
 import { AuthService } from '../services/auth.service';
 import { PwaInstalacaoService } from '../services/pwa-instalacao.service';
 import { AdBannerComponent } from '../shared/ad-banner/ad-banner.component';
@@ -33,7 +33,7 @@ export class TabsComponent {
   readonly mostrarPassosIos = signal(false);
 
   constructor() {
-    addIcons({ homeOutline, searchOutline, heartOutline, settingsOutline });
+    addIcons({ homeOutline, searchOutline, heartOutline, peopleOutline, settingsOutline });
   }
 
   // No Android/Desktop dispara o prompt nativo; no iOS Safari exibe o passo a passo manual
